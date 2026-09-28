@@ -1,0 +1,166 @@
+use ahash::AHashMap;
+use std::sync::LazyLock;
+
+pub static VERBS: LazyLock<AHashMap<&'static str, &'static str>> = LazyLock::new(|| {
+    let mut m = AHashMap::new();
+    // English
+    m.insert("create", "create");
+    m.insert("add", "create");
+    m.insert("new", "create");
+    m.insert("list", "list");
+    m.insert("ls", "list");
+    m.insert("show", "show");
+    m.insert("get", "show");
+    m.insert("display", "show");
+    m.insert("update", "update");
+    m.insert("set", "update");
+    m.insert("edit", "update");
+    m.insert("patch", "update");
+    m.insert("move", "move");
+    m.insert("mv", "move");
+    m.insert("delete", "delete");
+    m.insert("remove", "delete");
+    m.insert("del", "delete");
+    m.insert("rm", "delete");
+    m.insert("done", "done");
+    m.insert("finish", "done");
+    m.insert("complete", "done");
+    m.insert("start", "start");
+    m.insert("begin", "start");
+    m.insert("block", "block");
+    m.insert("validate", "validate");
+    m.insert("check", "validate");
+    m.insert("sync", "sync");
+    m.insert("push", "sync");
+    m.insert("query", "query");
+    m.insert("find", "query");
+    m.insert("search", "query");
+    m.insert("export", "export");
+    m.insert("help", "help");
+
+    // Polish
+    m.insert("pokaż", "list");
+    m.insert("pokaz", "list");
+    m.insert("wypisz", "list");
+    m.insert("wyświetl", "list");
+    m.insert("wyswietl", "list");
+    m.insert("lista", "list");
+    m.insert("listuj", "list");
+    m.insert("szczegóły", "show");
+    m.insert("szczegoly", "show");
+    m.insert("dane", "show");
+    m.insert("dodaj", "create");
+    m.insert("utwórz", "create");
+    m.insert("utworz", "create");
+    m.insert("stwórz", "create");
+    m.insert("stworz", "create");
+    m.insert("nowy", "create");
+    m.insert("nowa", "create");
+    m.insert("nowe", "create");
+    m.insert("załóż", "create");
+    m.insert("zaloz", "create");
+    m.insert("zmień", "update");
+    m.insert("zmien", "update");
+    m.insert("edytuj", "update");
+    m.insert("zaktualizuj", "update");
+    m.insert("ustaw", "update");
+    m.insert("przenieś", "move");
+    m.insert("przenies", "move");
+    m.insert("zamknij", "done");
+    m.insert("zakończ", "done");
+    m.insert("zakoncz", "done");
+    m.insert("zrobione", "done");
+    m.insert("gotowe", "done");
+    m.insert("rozpocznij", "start");
+    m.insert("zacznij", "start");
+    m.insert("zablokuj", "block");
+    m.insert("odblokuj", "start");
+    m.insert("usuń", "delete");
+    m.insert("usun", "delete");
+    m.insert("skasuj", "delete");
+    m.insert("odrzuć", "delete");
+    m.insert("odrzuc", "delete");
+    m.insert("wyrzuć", "delete");
+    m.insert("wyrzuc", "delete");
+    m.insert("szukaj", "query");
+    m.insert("znajdź", "query");
+    m.insert("znajdz", "query");
+    m.insert("synchronizuj", "sync");
+    m.insert("wypchnij", "sync");
+    m.insert("waliduj", "validate");
+    m.insert("sprawdź", "validate");
+    m.insert("sprawdz", "validate");
+    m.insert("pomoc", "help");
+    m
+});
+
+pub static OBJECTS: LazyLock<AHashMap<&'static str, &'static str>> = LazyLock::new(|| {
+    let mut m = AHashMap::new();
+    // English
+    m.insert("ticket", "ticket");
+    m.insert("tickets", "ticket");
+    m.insert("issue", "ticket");
+    m.insert("issues", "ticket");
+    m.insert("task", "ticket");
+    m.insert("tasks", "ticket");
+    m.insert("sprint", "sprint");
+    m.insert("sprints", "sprint");
+    m.insert("iteration", "sprint");
+    m.insert("backlog", "backlog");
+    m.insert("strategy", "strategy");
+    m.insert("plan", "strategy");
+    m.insert("planfile", "strategy");
+    m.insert("config", "config");
+    m.insert("configuration", "config");
+    m.insert("settings", "config");
+
+    // Polish
+    m.insert("zadanie", "ticket");
+    m.insert("zadania", "ticket");
+    m.insert("zadań", "ticket");
+    m.insert("zadan", "ticket");
+    m.insert("tickety", "ticket");
+    m.insert("ticketów", "ticket");
+    m.insert("ticketow", "ticket");
+    m.insert("zgłoszenie", "ticket");
+    m.insert("zgłoszenia", "ticket");
+    m.insert("zgłoszeń", "ticket");
+    m.insert("zagadnienie", "ticket");
+    m.insert("sprinty", "sprint");
+    m.insert("sprintów", "sprint");
+    m.insert("sprintow", "sprint");
+    m.insert("iteracja", "sprint");
+    m.insert("iteracji", "sprint");
+    m.insert("strategia", "strategy");
+    m.insert("strategie", "strategy");
+    m.insert("strategii", "strategy");
+    m.insert("konfiguracja", "config");
+    m.insert("konfiguracji", "config");
+    m.insert("ustawienia", "config");
+    m.insert("ustawień", "config");
+    m
+});
+
+pub static STATUS_ADJECTIVES: LazyLock<AHashMap<&'static str, &'static str>> = LazyLock::new(|| {
+    let mut m = AHashMap::new();
+    m.insert("otwarte", "todo");
+    m.insert("otwarty", "todo");
+    m.insert("otwarta", "todo");
+    m.insert("open", "todo");
+    m.insert("nieukończone", "todo");
+    m.insert("niescalone", "todo");
+    m.insert("zamknięte", "done");
+    m.insert("zamknięty", "done");
+    m.insert("zamkniete", "done");
+    m.insert("closed", "done");
+    m.insert("done", "done");
+    m.insert("zrobione", "done");
+    m.insert("ukończone", "done");
+    m.insert("w_toku", "in_progress");
+    m.insert("rozpoczęte", "in_progress");
+    m.insert("trwające", "in_progress");
+    m.insert("active", "in_progress");
+    m.insert("zablokowane", "blocked");
+    m.insert("blocked", "blocked");
+    m
+});
